@@ -1,0 +1,47 @@
+import random
+import pygame
+import time
+
+class Joi:
+    def __init__(self, name):
+        self.name = name
+        self.memories = []
+        self.skills = []
+        self.user_name = ""
+        self.user_age = 0
+
+    def know_user(self):
+        print("Введите ваши данные:")
+        self.user_name = input(f"Имя:")
+        self.user_age = input(f"Возраст:")
+        self.memories.append("Ввожу данные о user...")
+        return f"_Имя - {self.user_name}\n" \
+               f"_Возраст - {self.user_age}"
+
+    def play_intro(self):
+        try:
+            print("Загрузка Joi...")
+            random_time = random.randint(1, 5)
+            time.sleep(random_time)
+            pygame.mixer.init()
+            pygame.mixer.music.load('Blade_Runner_2049_-_Joi_notification_(Zvyki.com).mp3')
+            pygame.mixer.music.play()
+            print("Загруза Joi завершена...")
+
+            start_time = time.time()
+            while pygame.mixer.music.get_busy() and (time.time() - start_time) < 7:
+                time.sleep(0.5)
+        except Exception as e:
+            print(f"Не удалось воспроизвести звук {e}")
+
+    def dialogue(self):
+        greeting = f"Привет, я {self.name}\n{self.user_name}, может поговорим?"
+        self.memories.append(f"Начало диалога: {greeting}")
+        return greeting
+
+if __name__ == "__main__":
+    my_joi = Joi("Joi")
+    my_joi.play_intro()
+    print(my_joi.know_user())
+    print(my_joi.dialogue())
+    print("Воспоминания Joi:", my_joi.memories)
